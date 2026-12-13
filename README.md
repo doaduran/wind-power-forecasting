@@ -1,6 +1,6 @@
 # Wind Power Mean and Uncertainty Forecasting
 
-Forecasting normalized wind power **1-24 hours ahead across seven wind farms**, with separate point and probabilistic forecasting tracks. Developed for the **Bogazici University MATH482 Kaggle course competitions** in October 2026.
+Forecasting normalized wind power **1-24 hours ahead across seven wind farms**, with separate point and probabilistic forecasting tracks.
 
 The central question is how to forecast power when a farm has no local weather forecast, and how to express the uncertainty of that prediction. The approach reconstructs weather from neighboring farms, uses different models for observed and missing weather, and compares predictions across chronological seasonal splits.
 
@@ -33,16 +33,16 @@ The figures below are supplied competition diagnostics, retained with the report
 
 ![Uncertainty forecasting diagnostics](assets/final_v14_diagnostics.png)
 
-## Evaluation and competition results
+## Evaluation
 
-The project was developed for two [MATH482 mean](https://www.kaggle.com/competitions/math482-wind-power-mean-2026) and [uncertainty](https://www.kaggle.com/competitions/math482-wind-power-uncertainty-2026) course competitions.
+Data sources: [mean forecasting dataset](https://www.kaggle.com/competitions/math482-wind-power-mean-2026) and [uncertainty forecasting dataset](https://www.kaggle.com/competitions/math482-wind-power-uncertainty-2026).
 
 | Forecasting task | Metric, lower is better | Public leaderboard | Private leaderboard |
 | --- | --- | ---: | ---: |
 | Mean power | RMSE | 0.17260 | 0.16376 |
 | Predictive uncertainty | Gaussian NLL plus a second-moment penalty | -0.39422 | -0.51521 |
 
-The uncertainty submission placed fifth in its course competition. Scores are reported in the submitted notebooks; hidden test labels are not included, so leaderboard scores cannot be recomputed from this repository.
+Scores are reported in the submitted notebooks; hidden test labels are not included, so leaderboard scores cannot be recomputed from this repository.
 
 ## Reproduce the saved predictions
 
