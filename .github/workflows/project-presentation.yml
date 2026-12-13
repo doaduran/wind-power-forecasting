@@ -1,0 +1,40 @@
+name: Refresh project presentation
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/project-presentation.yml]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove course labels and retain model code
+        shell: python
+        run: |
+          from pathlib import Path
+          import json
+          p=Path('README.md');s=p.read_text(encoding='utf-8')
+          s=s.replace(' Developed for the **Bogazici University MATH482 Kaggle course competitions** in October 2026.','')
+          s=s.replace('## Evaluation and competition results','## Evaluation')
+          s=s.replace('The project was developed for two [MATH482 mean](https://www.kaggle.com/competitions/math482-wind-power-mean-2026) and [uncertainty](https://www.kaggle.com/competitions/math482-wind-power-uncertainty-2026) course competitions.','Data sources: [mean forecasting dataset](https://www.kaggle.com/competitions/math482-wind-power-mean-2026) and [uncertainty forecasting dataset](https://www.kaggle.com/competitions/math482-wind-power-uncertainty-2026).')
+          s=s.replace('The uncertainty submission placed fifth in its course competition. Scores are reported','Scores are reported')
+          p.write_text(s,encoding='utf-8')
+          for p in Path('.').glob('*.ipynb'):
+              n=json.loads(p.read_text(encoding='utf-8'))
+              original_code=[c['source'] for c in n['cells'] if c['cell_type']=='code']
+              for c in n['cells']:
+                  if c['cell_type']!='markdown':continue
+                  lines=c['source'] if isinstance(c['source'],list) else c['source'].splitlines(keepends=True)
+                  c['source']=[line.replace('# MATH 482 - Homework 1:','#') for line in lines if not line.startswith('**Course:**')]
+              assert original_code==[c['source'] for c in n['cells'] if c['cell_type']=='code']
+              p.write_text(json.dumps(n,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+          Path('.github/workflows/project-presentation.yml').unlink()
+      - name: Save project presentation
+        run: |
+          git config user.name "Doğa Duran"
+          git config user.email "310580016+doaduran@users.noreply.github.com"
+          git add --all
+          git commit -m "Focus project documentation on forecasting methods"
+          git push origin HEAD:main
